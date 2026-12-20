@@ -142,6 +142,7 @@ nav .btn{padding:8px 16px;font-size:.7rem}
     transparent
   );
 }
+.card p a{display:inline-block;margin-top:8px;color:#ff5a4a;font-size:.78rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;position:relative;z-index:2}
 .card p small{
   display:block;
   color:#f4d6d2;
@@ -598,6 +599,7 @@ const projects = [
     t: "SJ Studio",
     c: "Web Development | Event Planning — An event planning website designed to help users explore and organize event-related services.",
     img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80",
+    github: "https://github.com/shrivatsav2831/sj_studios",
     video: ""
   },
   {
@@ -616,13 +618,13 @@ const $=s=>document.querySelector(s);
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 // projects
-$('#projGrid').innerHTML=projects.map((p,i)=>`<div class="card reveal" tabindex="0" role="button" data-i="${i}"><img loading="lazy" src="${p.img}" alt="${p.t}"><p>${p.t}<small>${p.c}</small></p></div>`).join('');
+$('#projGrid').innerHTML=projects.map((p,i)=>`<div class="card reveal" tabindex="0" role="button" data-i="${i}"><img loading="lazy" src="${p.img}" alt="${p.t}"><p>${p.t}<small>${p.c}</small>${p.github?`<a href="${p.github}" target="_blank" rel="noopener noreferrer" aria-label="View ${p.t} GitHub repository">View GitHub ↗</a>`:''}</p></div>`).join('');
 const dlg=$('#player'),pbox=$('#pbox');
 function openP(i){const v=projects[i].video;
  pbox.innerHTML=!v?`<img src="${projects[i].img.replace('w=600','w=1200')}" style="width:100%;display:block" alt="">`:v.includes('youtube')?`<iframe src="${v}" allowfullscreen></iframe>`:`<video src="${v}" controls autoplay></video>`;
  dlg.showModal()}
 document.querySelectorAll('.card').forEach(c=>{
- c.onclick=()=>openP(c.dataset.i);
+ c.onclick=e=>{if(e.target.closest('a'))return;openP(c.dataset.i)};
  c.onkeydown=e=>{if(e.key==='Enter')openP(c.dataset.i)};
  c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.03)`};
  c.onmouseleave=()=>c.style.transform='';
